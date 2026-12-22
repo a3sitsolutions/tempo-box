@@ -33,7 +33,7 @@ O **Tempo Box** é uma API REST para upload e compartilhamento temporário de ar
 ### Auth Token (Obrigatório)
 Todas as operações de upload requerem um **Auth Token** válido:
 ```
-authToken: "tempo-box-admin-token-2024"
+authToken: "SEU_AUTH_TOKEN"
 ```
 
 ### ID Token (Opcional)
@@ -62,7 +62,7 @@ Faz upload de um arquivo com tempo de vida configurável.
 |-----------|------|-------------|-----------|---------|
 | `file` | File | ✅ | Arquivo a ser enviado (máx 100MB) | `arquivo.zip` |
 | `storageDurationMinutes` | Integer | ✅ | Tempo de vida em minutos | `1440` |
-| `authToken` | String | ✅ | Token de autenticação | `tempo-box-admin-token-2024` |
+| `authToken` | String | ✅ | Token de autenticação | `SEU_AUTH_TOKEN` |
 | `idToken` | String | ❌ | Token de identificação único | `token-identification-xpto` |
 | `accessToken` | String | ❌ | Token personalizado para download | `custom-token-123` |
 | `repository` | String | ❌ | Nome do repositório Git | `meu-projeto` |
@@ -79,7 +79,7 @@ Faz upload de um arquivo com tempo de vida configurável.
 ```bash
 curl -X POST 'https://tempo-box.a3sitsolutions.com.br/api/files/upload' \
   -F 'file=@"arquivo.zip"' \
-  -F 'authToken="tempo-box-admin-token-2024"' \
+  -F 'authToken="SEU_AUTH_TOKEN"' \
   -F 'idToken="token-identification-xpto"' \
   -F 'storageDurationMinutes="1440"' \
   -F 'repository="meu-projeto"' \
@@ -167,14 +167,14 @@ Para facilitar a integração e acesso direto, você pode usar URLs que fazem lo
 
 #### Login apenas com Auth Token
 ```
-https://tempo-box.a3sitsolutions.com.br/auth/tempo-box-admin-token-2024
+https://tempo-box.a3sitsolutions.com.br/auth/SEU_AUTH_TOKEN
 ```
 - Faz login automático
 - Mostra todos os arquivos do Auth Token
 
 #### Login com Auth Token + ID Token
 ```
-https://tempo-box.a3sitsolutions.com.br/auth/tempo-box-admin-token-2024/token-identification-xpto
+https://tempo-box.a3sitsolutions.com.br/auth/SEU_AUTH_TOKEN/token-identification-xpto
 ```
 - Faz login automático
 - Filtra apenas arquivos do ID Token especificado
@@ -185,28 +185,28 @@ https://tempo-box.a3sitsolutions.com.br/auth/tempo-box-admin-token-2024/token-id
 **Para usuários específicos:**
 ```bash
 # Usuário João
-https://tempo-box.a3sitsolutions.com.br/auth/tempo-box-admin-token-2024/user-joao
+https://tempo-box.a3sitsolutions.com.br/auth/SEU_AUTH_TOKEN/user-joao
 
 # Usuário Maria  
-https://tempo-box.a3sitsolutions.com.br/auth/tempo-box-admin-token-2024/user-maria
+https://tempo-box.a3sitsolutions.com.br/auth/SEU_AUTH_TOKEN/user-maria
 ```
 
 **Para projetos específicos:**
 ```bash
 # Projeto A
-https://tempo-box.a3sitsolutions.com.br/auth/tempo-box-admin-token-2024/project-a
+https://tempo-box.a3sitsolutions.com.br/auth/SEU_AUTH_TOKEN/project-a
 
 # Projeto B
-https://tempo-box.a3sitsolutions.com.br/auth/tempo-box-admin-token-2024/project-b
+https://tempo-box.a3sitsolutions.com.br/auth/SEU_AUTH_TOKEN/project-b
 ```
 
 **Para builds CI/CD:**
 ```bash
 # Build de produção
-https://tempo-box.a3sitsolutions.com.br/auth/tempo-box-admin-token-2024/production-builds
+https://tempo-box.a3sitsolutions.com.br/auth/SEU_AUTH_TOKEN/production-builds
 
 # Build de desenvolvimento
-https://tempo-box.a3sitsolutions.com.br/auth/tempo-box-admin-token-2024/dev-builds
+https://tempo-box.a3sitsolutions.com.br/auth/SEU_AUTH_TOKEN/dev-builds
 ```
 
 ---
@@ -267,7 +267,7 @@ pipeline {
 # Upload de build de aplicação
 curl -X POST 'https://tempo-box.a3sitsolutions.com.br/api/files/upload' \
   -F 'file=@"app-v1.2.3.apk"' \
-  -F 'authToken="tempo-box-admin-token-2024"' \
+  -F 'authToken="SEU_AUTH_TOKEN"' \
   -F 'idToken="android-builds"' \
   -F 'storageDurationMinutes="4320"' \
   -F 'apkName="app-v1.2.3.apk"'
@@ -278,7 +278,7 @@ curl -X POST 'https://tempo-box.a3sitsolutions.com.br/api/files/upload' \
 # Upload de artefato com metadados completos
 curl -X POST 'https://tempo-box.a3sitsolutions.com.br/api/files/upload' \
   -F 'file=@"release.zip"' \
-  -F 'authToken="tempo-box-admin-token-2024"' \
+  -F 'authToken="SEU_AUTH_TOKEN"' \
   -F 'idToken="ci-cd-releases"' \
   -F 'storageDurationMinutes="10080"' \
   -F 'repository="my-app"' \
@@ -292,7 +292,7 @@ curl -X POST 'https://tempo-box.a3sitsolutions.com.br/api/files/upload' \
 # Upload de documento com vida curta
 curl -X POST 'https://tempo-box.a3sitsolutions.com.br/api/files/upload' \
   -F 'file=@"relatorio.pdf"' \
-  -F 'authToken="tempo-box-admin-token-2024"' \
+  -F 'authToken="SEU_AUTH_TOKEN"' \
   -F 'idToken="documentos-temporarios"' \
   -F 'storageDurationMinutes="60"'
 ```
@@ -357,7 +357,7 @@ environment:
   - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/tempo_box
   - SPRING_DATASOURCE_USERNAME=admin
   - SPRING_DATASOURCE_PASSWORD=admin
-  - APP_AUTH_STATIC_TOKEN=tempo-box-admin-token-2024
+  - APP_AUTH_STATIC_TOKEN=SEU_AUTH_TOKEN
   - APP_VERSION=1.0.0
 ```
 
@@ -385,7 +385,7 @@ services:
 ```javascript
 const formData = new FormData();
 formData.append('file', fileInput.files[0]);
-formData.append('authToken', 'tempo-box-admin-token-2024');
+formData.append('authToken', 'SEU_AUTH_TOKEN');
 formData.append('idToken', 'my-unique-id');
 formData.append('storageDurationMinutes', '1440');
 

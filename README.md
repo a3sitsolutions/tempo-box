@@ -56,7 +56,7 @@ spring.datasource.password=admin
 
 # Application Configuration
 app.file.upload-dir=./uploads
-app.auth.static-token=tempo-box-admin-token-2024
+app.auth.static-token=${AUTH_TOKEN}
 app.cleanup.interval=3600000
 ```
 
@@ -97,7 +97,7 @@ nano .env
 ```
 
 **Principais variáveis:**
-- `AUTH_TOKEN`: Token de autenticação (configurado via secrets na pipeline)
+- `AUTH_TOKEN`: Token de autenticação (obrigatório, sem valor padrão; informado ao iniciar a aplicação)
 - `APP_VERSION`: Versão da aplicação  
 - `CLEANUP_INTERVAL`: Intervalo de limpeza automática
 
@@ -122,7 +122,7 @@ O Docker Compose está configurado para comunicação interna entre os serviços
 git clone <repository-url>
 cd tempo-box
 
-# Configurar variáveis de ambiente (opcional)
+# Configurar variáveis de ambiente (AUTH_TOKEN é obrigatório)
 cp .env.example .env
 # Editar .env com suas configurações personalizadas
 
@@ -160,7 +160,7 @@ docker run -d \
   -e SPRING_DATASOURCE_URL=jdbc:postgresql://seu-postgres-host:5432/tempo_box \
   -e SPRING_DATASOURCE_USERNAME=admin \
   -e SPRING_DATASOURCE_PASSWORD=admin \
-  -e APP_AUTH_STATIC_TOKEN=tempo-box-admin-token-2024 \
+  -e APP_AUTH_STATIC_TOKEN=SEU_AUTH_TOKEN \
   -v $(pwd)/uploads:/app/uploads \
   a3s.nexus.maranguape.a3sitsolutions.com.br/tempo-box:latest
 ```
@@ -175,7 +175,7 @@ docker run -d \
   -e SPRING_DATASOURCE_URL=jdbc:postgresql://192.168.1.112:5432/tempo_box \
   -e SPRING_DATASOURCE_USERNAME=admin \
   -e SPRING_DATASOURCE_PASSWORD=admin \
-  -e APP_AUTH_STATIC_TOKEN=tempo-box-admin-token-2024 \
+  -e APP_AUTH_STATIC_TOKEN=SEU_AUTH_TOKEN \
   -v $(pwd)/uploads:/app/uploads \
   a3s.nexus.maranguape.a3sitsolutions.com.br/tempo-box:latest
 ```
@@ -210,7 +210,7 @@ docker run -d \
 curl -X POST http://localhost:8080/api/files/upload \
   -F "file=@arquivo.txt" \
   -F "storageDurationMinutes=60" \
-  -F "authToken=tempo-box-admin-token-2024" \
+  -F "authToken=SEU_AUTH_TOKEN" \
   -F "idToken=token-identification-xpto" \
   -F "accessToken=meu-token-personalizado"
 ```
@@ -225,21 +225,21 @@ curl -X GET http://localhost:8080/api/files/download/{fileId} \
 ### Autenticação Automática
 ```bash
 # Acesso direto apenas com Auth Token
-curl -L http://localhost:8080/auth/tempo-box-admin-token-2024
+curl -L http://localhost:8080/auth/SEU_AUTH_TOKEN
 
 # Acesso direto com Auth Token e ID Token
-curl -L http://localhost:8080/auth/tempo-box-admin-token-2024/token-identification-xpto
+curl -L http://localhost:8080/auth/SEU_AUTH_TOKEN/token-identification-xpto
 ```
 
 ## 🌐 Interface Web
 
 ### Login
 - **URL:** `http://localhost:8080/login`
-- **Token:** `tempo-box-admin-token-2024`
+- **Token:** o valor definido em `AUTH_TOKEN`
 
 ### Autenticação Automática
-- **Apenas Auth Token:** `http://localhost:8080/auth/tempo-box-admin-token-2024`
-- **Com ID Token:** `http://localhost:8080/auth/tempo-box-admin-token-2024/token-identification-xpto`
+- **Apenas Auth Token:** `http://localhost:8080/auth/SEU_AUTH_TOKEN`
+- **Com ID Token:** `http://localhost:8080/auth/SEU_AUTH_TOKEN/token-identification-xpto`
 - Redireciona automaticamente para a área de arquivos com filtros aplicados
 
 ### Gerenciamento de Arquivos
@@ -326,7 +326,6 @@ a3s.nexus.maranguape.a3sitsolutions.com.br/tempo-box:<commit-sha>
 - `NEXUS_PORT`: 8082
 - `NEXUS_USER`: admin  
 - `NEXUS_PASSWORD`: ******** 
-- `AUTH_TOKEN`: ******** (Token de autenticação da aplicação)
 
 ### Otimizações de Performance
 - **🚀 Cache Gradle:** Dependências e wrapper cacheados
@@ -464,7 +463,7 @@ Após o deploy bem-sucedido:
 
 ### **Aplicação Principal:**
 - 🚀 **Tempo Box**: https://tempo-box.a3sitsolutions.com.br
-- 🔐 **Login direto**: https://tempo-box.a3sitsolutions.com.br/auth/tempo-box-admin-token-2024
+- 🔐 **Login direto**: https://tempo-box.a3sitsolutions.com.br/auth/SEU_AUTH_TOKEN
 
 ### **Funcionalidades:**
 - 📁 **Upload de arquivos**: Interface web completa

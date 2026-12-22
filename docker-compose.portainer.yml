@@ -54,7 +54,7 @@ services:
       - SPRING_DATASOURCE_USERNAME=admin
       - SPRING_DATASOURCE_PASSWORD=admin
       - APP_FILE_UPLOAD_DIR=/app/uploads
-      - AUTH_TOKEN=${AUTH_TOKEN:-tempo-box-admin-token-2024}
+      - AUTH_TOKEN=${AUTH_TOKEN:?defina AUTH_TOKEN nas variaveis da stack}
       - APP_VERSION=${APP_VERSION:-1.0.0}
       - CLEANUP_INTERVAL=${CLEANUP_INTERVAL:-3600000}
       - TZ=America/Sao_Paulo
@@ -197,7 +197,7 @@ services:
           echo
           
           # Verificar saúde da aplicação via Traefik
-          if curl -s -f https://tempo-box.a3sitsolutions.com.br/auth/tempo-box-admin-token-2024 > /dev/null; then
+          if curl -s -f https://tempo-box.a3sitsolutions.com.br/health > /dev/null; then
             echo '✅ Aplicação: Online'
           else
             echo '❌ Aplicação: Offline'
