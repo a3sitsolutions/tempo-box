@@ -50,20 +50,16 @@ public class WebController {
     public String login(@RequestParam("token") String token, 
                        @RequestParam(value = "idToken", required = false) String idToken,
                        HttpSession session, Model model) {
-        System.out.println("Login - Session ID: " + session.getId());
-        System.out.println("Login - Received token: '" + token + "'");
-        System.out.println("Login - Received idToken: '" + idToken + "'");
         
         if (staticAuthToken.equals(token)) {
             session.setAttribute("authToken", token);
             if (idToken != null && !idToken.trim().isEmpty()) {
                 session.setAttribute("idToken", idToken);
-                System.out.println("Login - idToken stored in session: " + idToken);
             }
-            System.out.println("Login - Token stored in session, redirecting to /files");
+            System.out.println("Login - valid token");
             return "redirect:/files";
         } else {
-            System.out.println("Login - Invalid token, showing error");
+            System.out.println("Login - invalid token");
             model.addAttribute("error", true);
             return "login";
         }
@@ -75,18 +71,14 @@ public class WebController {
                            @RequestParam(value = "sortDir", required = false, defaultValue = "desc") String sortDir) {
         String authToken = (String) session.getAttribute("authToken");
         String idToken = (String) session.getAttribute("idToken");
-        System.out.println("Files page access - Session ID: " + session.getId());
-        System.out.println("Files page access - Auth token from session: '" + authToken + "'");
-        System.out.println("Files page access - ID token from session: '" + idToken + "'");
-        System.out.println("Files page access - Expected token: '" + staticAuthToken + "'");
         System.out.println("Files page access - Sort by: '" + sortBy + "', Sort dir: '" + sortDir + "'");
         
         if (authToken == null || !staticAuthToken.equals(authToken)) {
-            System.out.println("Files page access - Authentication failed, redirecting to login");
+            System.out.println("Files page access - invalid or missing token");
             return "redirect:/login";
         }
 
-        System.out.println("Files page access - Authentication successful, loading files with sorting");
+        System.out.println("Files page access - valid token");
         List<FileMetadata> files = fileStorageService.getFilesByAuthTokenAndIdTokenSorted(authToken, idToken, sortBy, sortDir);
         model.addAttribute("files", files);
         model.addAttribute("idToken", idToken);
@@ -192,19 +184,16 @@ public class WebController {
             @Parameter(description = "Token de identificação para filtrar arquivos", example = "token-identification-xpto")
             @PathVariable String idToken, 
             HttpSession session) {
-        System.out.println("Auto-authenticate - Auth token: '" + authToken + "'");
-        System.out.println("Auto-authenticate - ID token: '" + idToken + "'");
         
         if (staticAuthToken.equals(authToken)) {
             session.setAttribute("authToken", authToken);
             if (idToken != null && !idToken.trim().isEmpty() && !idToken.equals("null")) {
                 session.setAttribute("idToken", idToken);
-                System.out.println("Auto-authenticate - ID token stored in session: " + idToken);
             }
-            System.out.println("Auto-authenticate - Redirecting to /files");
+            System.out.println("Auto-authenticate - valid token");
             return "redirect:/files";
         } else {
-            System.out.println("Auto-authenticate - Invalid auth token, redirecting to login with error");
+            System.out.println("Auto-authenticate - invalid token");
             return "redirect:/login?error";
         }
     }
