@@ -3,8 +3,6 @@ name: 🚀 Build e Deploy para Nexus
 on:
   push:
     branches: [ main, master ]
-  pull_request:
-    branches: [ main, master ]
   workflow_dispatch:
     inputs:
       deploy_only:
