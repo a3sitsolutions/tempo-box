@@ -59,7 +59,7 @@ public class FileApiController {
                     ```bash
                     curl -X POST 'https://tempo-box.a3sitsolutions.com.br/api/files/upload' \\
                       -F 'file=@"arquivo.zip"' \\
-                      -F 'authToken="tempo-box-admin-token-2024"' \\
+                      -F 'authToken="SEU_AUTH_TOKEN"' \\
                       -F 'idToken="meu-token-unico"' \\
                       -F 'storageDurationMinutes="1440"' \\
                       -F 'repository="meu-projeto"' \\
@@ -130,7 +130,7 @@ public class FileApiController {
             @Parameter(description = "Tempo de vida do arquivo em minutos", required = true, example = "1440")
             @RequestParam("storageDurationMinutes") Integer storageDurationMinutes,
             
-            @Parameter(description = "Token de autenticação", required = true, example = "tempo-box-admin-token-2024")
+            @Parameter(description = "Token de autenticação", required = true, example = "SEU_AUTH_TOKEN")
             @RequestParam("authToken") String authToken,
             
             @Parameter(description = "Token de identificação único para filtrar arquivos por usuário", example = "token-identification-xpto")

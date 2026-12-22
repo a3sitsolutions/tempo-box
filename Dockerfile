@@ -1,7 +1,6 @@
 FROM openjdk:17-jdk-slim
 
 # Build arguments
-ARG AUTH_TOKEN
 ARG APP_VERSION=1.0.0
 ARG CLEANUP_INTERVAL=3600000
 
@@ -23,7 +22,7 @@ EXPOSE 8080
 # Configurar variáveis de ambiente
 ENV JAVA_OPTS="-Xmx512m -Xms256m"
 ENV SPRING_PROFILES_ACTIVE=docker
-ENV AUTH_TOKEN=${AUTH_TOKEN}
+# AUTH_TOKEN não entra na imagem: é obrigatório informar ao iniciar o container
 ENV APP_VERSION=${APP_VERSION}
 ENV CLEANUP_INTERVAL=${CLEANUP_INTERVAL}
 

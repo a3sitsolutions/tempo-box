@@ -155,7 +155,7 @@ public class WebController {
     })
     @GetMapping("/auth/{authToken}")
     public String autoAuthenticate(
-            @Parameter(description = "Token de autenticação", example = "tempo-box-admin-token-2024")
+            @Parameter(description = "Token de autenticação", example = "SEU_AUTH_TOKEN")
             @PathVariable String authToken, 
             HttpSession session) {
         if (staticAuthToken.equals(authToken)) {
@@ -178,7 +178,7 @@ public class WebController {
                     
                     ### Exemplo de URL:
                     ```
-                    https://tempo-box.a3sitsolutions.com.br/auth/tempo-box-admin-token-2024/token-identification-xpto
+                    https://tempo-box.a3sitsolutions.com.br/auth/SEU_AUTH_TOKEN/token-identification-xpto
                     ```
                     """
     )
@@ -187,7 +187,7 @@ public class WebController {
     })
     @GetMapping("/auth/{authToken}/{idToken}")
     public String autoAuthenticateWithIdToken(
-            @Parameter(description = "Token de autenticação", example = "tempo-box-admin-token-2024")
+            @Parameter(description = "Token de autenticação", example = "SEU_AUTH_TOKEN")
             @PathVariable String authToken, 
             @Parameter(description = "Token de identificação para filtrar arquivos", example = "token-identification-xpto")
             @PathVariable String idToken, 
